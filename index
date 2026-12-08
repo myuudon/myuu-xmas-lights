@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>This is a Christmas Lights - from myuu</title>
+  <style>
+	@import url('https://fonts.googleapis.com/css2?family=Sniglet:wght@400&display=swap');
+
+    :root {
+      /* Theme colors (Modern dark UI) */
+      --bg-dark: #fefbf7d9;
+      --bg-sidebar: #fefbf7d9;
+      --bg-card: #faeded;
+      --border: #dad8d4;
+      --text: #868789;
+      --text-muted: #9ca3af;
+      --accent: #ffa5a5; /* Festive Red */
+      --accent-green: #aaffe3; /* Festive Green */
+      --brand: #2563eb;
+      --font: "Sniglet", system-ui;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+	  font-family: var(--font);
+	  font-weight: 400;
+	  font-size:1.02em;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg-dark);
+      color: var(--text);
+      overflow-x: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+	  font-family: var(--font);
+	  font-weight: 400;
+    }
+
+    /* Core Application Shell */
+    .app-header {
+      background-color: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-title span.badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--accent), var(--accent-green));
+      color: white;
+      padding: 2px 8px;
+      border-radius: 12px;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #dc2626;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--border);
+    }
+
+    .btn-success {
+      background-color: var(--accent-green);
+      color: white;
+    }
+
+    .btn-success:hover {
+      background-color: #059669;
+      transform: translateY(-1px);
+    }
+
+    /* Main Container layout */
+    .app-body {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Left Sidebar: Controls */
+    .sidebar {
+      width: 400px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 10;
+      transition: transform 0.3s ease, width 0.3s ease;
+    }
+
+    .sidebar-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sidebar-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .control-group {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .control-group-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .control-row {
+      margin-bottom: 14px;
+    }
+
+    .control-row:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    /* Select, Input range, and custom styles */
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .range-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      background: var(--bg-card);
+      height: 6px;
+      border-radius: 3px;
+      outline: none;
+    }
+
+    .range-val {
+      font-size: 0.85rem;
+      font-family: monospace;
+      color: var(--text-muted);
+      min-width: 32px;
+      text-align: right;
+    }
+
+    /* Palette selection buttons */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .palette-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .palette-btn.active {
+      border-color: var(--accent);
+      background-color: rgba(239, 68, 68, 0.1);
+    }
+
+    .palette-btn:hover:not(.active) {
+      background-color: var(--border);
+    }
+
+    .palette-colors {
+      display: flex;
+      gap: 4px;
+    }
+
+    .color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      box-shadow: 0 0 4px rgba(0,0,0,0.5);
+    }
+
+    .palette-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* Custom Color Picker grid */
+    .custom-colors-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .color-picker-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px dashed var(--border);
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .color-picker-wrapper input[type="color"] {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .color-picker-preview {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transition: transform 0.1s ease;
+    }
+
+    .color-picker-wrapper:hover .color-picker-preview {
+      transform: scale(1.1);
+    }
+
+    /* Switch toggle */
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: .3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--text-muted);
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+      background-color: white;
+    }
+
+    /* Sound Synthesizer Vibe controls */
+    .audio-mixer {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    /* Right Section: Virtual Monitor & Help */
+    .main-workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: #0b0d10;
+      position: relative;
+    }
+
+    /* Live Preview Toolbar */
+    .workspace-toolbar {
+      background-color: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 5;
+    }
+
+    .toolbar-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .bg-selector-grid {
+      display: flex;
+      gap: 6px;
+    }
+
+    .bg-option {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .bg-option:hover {
+      transform: scale(1.1);
+    }
+
+    .bg-option.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 6px var(--accent);
+    }
+
+    .bg-transparent {
+      background: linear-gradient(45deg, #2a2a2a 25%, transparent 25%), linear-gradient(-45deg, #2a2a2a 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #2a2a2a 75%), linear-gradient(-45deg, transparent 75%, #2a2a2a 75%) !important;
+      background-size: 8px 8px !important;
+      background-position: 0 0, 0 4px, 4px -4px, -4px 0px !important;
+    }
+    .bg-dark { background-color: #0c0d0f !important; }
+    .bg-greenscreen { background-color: #00b140 !important; }
+
+    .virtual-screen.bg-dark { background-color: #0c0d0f !important; }
+    .virtual-screen.bg-greenscreen { background-color: #00b140 !important; }
+
+    /* The Screen / Interactive Canvas Frame */
+    .screen-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+      position: relative;
+	  background-color: #dad8d4;
+    }
+
+    .virtual-screen {
+      width: 100%;
+      aspect-ratio: 16/9;
+      max-width: 1000px;
+      background-color: #000;
+      border: 8px solid #dad8d4;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Screen Overlay Canvas */
+    .overlay-viewport {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none; /* Let clicks pass through if interactive items beneath are used */
+    }
+
+    /* Dynamic SVG overlay covering the layout */
+    .lights-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: auto;
+    }
+
+    /* Backdrop content inside screen preview to make it look active */
+    .preview-backdrop {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: rgba(255,255,255,0.15);
+      user-select: none;
+      z-index: 1;
+    }
+
+    .preview-backdrop h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .preview-backdrop p {
+      font-size: 1rem;
+    }
+
+    /* Active OBS Canvas mode styles */
+    body.obs-mode {
+      background: transparent !important;
+    }
+
+    body.obs-mode .app-header,
+    body.obs-mode .sidebar,
+    body.obs-mode .workspace-toolbar {
+      display: none !important;
+    }
+
+    body.obs-mode .screen-container {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: transparent !important;
+      z-index: 9999;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.obs-mode .overlay-viewport {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9999;
+      background: transparent !important;
+      display: block !important;
+    }
+
+    body.obs-mode .virtual-screen {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      max-width: none !important;
+      aspect-ratio: auto !important;
+    }
+    body.obs-mode .virtual-screen.bg-transparent {
+      background: transparent !important;
+    }
+
+    body.obs-mode .virtual-screen.bg-transparent {
+      background: transparent !important;
+    }
+
+    /* Overlay Exit button (Only shown when hovering in OBS preview mode) */
+    .exit-obs-mode-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      z-index: 100000;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    body.obs-mode:hover .exit-obs-mode-btn,
+    .exit-obs-mode-btn:focus-visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Real-time floating overlay indicator for ESC */
+    .obs-indicator-toast {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(15, 17, 21, 0.95);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      z-index: 100000;
+      pointer-events: none;
+      animation: fadeInOut 5s forwards;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translate(-50%, -10px); }
+      10% { opacity: 1; transform: translate(-50%, 0); }
+      90% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -10px); pointer-events: none; }
+    }
+
+    /* Lights rendering styles & glow animations */
+    .light-wire {
+      fill: none;
+      stroke: var(--wire-color, #161c16);
+      stroke-width: 2px;
+      stroke-linecap: round;
+    }
+
+    .light-hanger {
+      fill: var(--wire-color, #273527);
+      stroke: rgba(0,0,0,0.3);
+      stroke-width: 0.5px;
+    }
+
+    /* Bulb animations */
+    @keyframes pulse-glow {
+      0%, 100% {
+        opacity: 0.4;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes blink-glow {
+      0%, 49% {
+        opacity: 0.2;
+      }
+      50%, 100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes twinkle-glow {
+      0%, 80%, 100% {
+        opacity: 0.15;
+      }
+      90% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes wave-glow {
+      0% {
+        opacity: 0.3;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0.3;
+      }
+    }
+
+    /* Beautiful bulb style definitions */
+    .bulb {
+      cursor: pointer;
+      transform-origin: center top;
+      transition: transform 0.2s ease;
+    }
+
+    .bulb:hover {
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    /* Snowfall Canvas container */
+    .snow-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Info and Help panel styling */
+    .help-panel {
+      padding: 16px 20px;
+    }
+
+    .setup-guide-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .setup-guide-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--accent-green);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .setup-steps {
+      list-style-type: none;
+    }
+
+    .setup-steps li {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      color: var(--text-muted);
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .setup-steps li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 1.2rem;
+      position: absolute;
+      left: 4px;
+      top: -2px;
+    }
+
+    .setup-steps strong {
+      color: var(--text);
+    }
+
+    .code-block {
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: #34d399;
+      margin: 8px 0;
+      word-break: break-all;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .copy-btn {
+      background-color: var(--border);
+      border: none;
+      color: var(--text);
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--accent);
+    }
+
+    /* Toggle sections in control panel */
+    .accordion-toggle {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-weight: 700;
+      width: 100%;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .accordion-content {
+      margin-top: 14px;
+      display: block;
+    }
+
+    .accordion-content.collapsed {
+      display: none;
+    }
+
+    /* Icon or arrow transitions */
+    .arrow-icon {
+      transition: transform 0.2s ease;
+    }
+
+    .collapsed .arrow-icon {
+      transform: rotate(-90deg);
+    }
+
+    /* Extra visual effects */
+    .audio-now-playing {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .audio-pulse {
+      width: 10px;
+      height: 10px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+      animation: audio-glow-pulse 1.5s infinite alternate;
+    }
+
+    @keyframes audio-glow-pulse {
+      0% { box-shadow: 0 0 2px var(--accent-green); transform: scale(0.9); }
+      100% { box-shadow: 0 0 8px var(--accent-green); transform: scale(1.1); }
+    }
+
+    /* Footer link styles */
+    .sidebar-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    .sidebar-footer a {
+      color: var(--accent-green);
+      text-decoration: none;
+    }
+
+    .sidebar-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header" id="mainHeader">
+     <div class="brand-title">
+      <span style="font-size: 1.5rem;">🎄</span>
+      <div>
+        <span>This is a Christmas Lights <sup style="font-size:0.5em; color: #fe2a94"> from myuu</sup></span>
+        <span style="font-size: 0.75rem; display: block; color: var(--text-muted); font-weight: normal;">Just a quick Christmas overlay. Boredom struck</span>
+      </div>
+      <span class="badge">V1.0</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" onclick="toggleSetupModal()">
+        <span>⚙️</span> OBS Setup Guide
+      </button>
+      <button class="btn btn-primary" id="obsModeBtn" onclick="enterObsMode()">
+        <span>🖥️</span> Enter OBS Overlay Mode
+      </button>
+  </header>
+
+  <!-- App Main Body -->
+  <div class="app-body">
+    <!-- Configuration Sidebar -->
+    <aside class="sidebar" id="controlSidebar">
+      <div class="sidebar-header">
+        <h2>🛠️ Light Configurator</h2>
+        <span style="font-size: 0.75rem; color: var(--text-muted)">Live Preview</span>
+      </div>
+
+      <!-- Presets Selector -->
+      <section class="control-group">
+        <div class="control-group-title">
+          <span>Preset Themes</span>
+          <span>✨</span>
+        </div>
+        <div class="palette-grid">
+          <button class="palette-btn active" data-preset="multi" onclick="applyPreset('multi')">
+            <div class="palette-colors">
+              <span class="color-dot" style="background-color: #ef4444;"></span>
+              <span class="color-dot" style="background-color: #3b82f6;"></span>
+              <span class="color-dot" style="background-color: #10b981;"></span>
+              <span class="color-dot" style="background-color: #f59e0b;"></span>
+            </div>
+            <span class="palette-label">Classic Multi</span>
+          </button>
+          <button class="palette-btn" data-preset="warm" onclick="applyPreset('warm')">
+            <div class="palette-colors">
+              <span class="color-dot" style="background-color: #fef08a;"></span>
+              <span class="color-dot" style="background-color: #fef3c7;"></span>
+              <span class="color-dot" style="background-color: #fde047;"></span>
+              <span class="color-dot" style="background-color: #fbcfe8;"></span>
+            </div>
+            <span class="palette-label">Cozy Warm</span>
+          </button>
+          <button class="palette-btn" data-preset="candy" onclick="applyPreset('candy')">
+            <div class="palette-colors">
+              <span class="color-dot" style="background-color: #ef4444;"></span>
+              <span class="color-dot" style="background-color: #ffffff; border: 1px solid var(--border);"></span>
+              <span class="color-dot" style="background-color: #ef4444;"></span>
+              <span class="color-dot" style="background-color: #ffffff; border: 1px solid var(--border);"></span>
+            </div>
+            <span class="palette-label">Candy Cane</span>
+          </button>
+          <button class="palette-btn" data-preset="cyber" onclick="applyPreset('cyber')">
+            <div class="palette-colors">
+              <span class="color-dot" style="background-color: #ec4899;"></span>
+              <span class="color-dot" style="background-color: #06b6d4;"></span>
+              <span class="color-dot" style="background-color: #8b5cf6;"></span>
+              <span class="color-dot" style="background-color: #f43f5e;"></span>
+            </div>
+            <span class="palette-label">Neon Cyber</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Design & Layout Configuration -->
+      <section class="control-group">
+        <button class="accordion-toggle" onclick="toggleAccordion('design-section')">
+          <span>💡 Layout & Bulb Style</span>
+          <span class="arrow-icon">▼</span>
+        </button>
+        <div class="accordion-content" id="design-section">
+          <div class="control-row">
+            <label for="lightStyle">Bulb Design</label>
+            <select id="lightStyle" onchange="updateLightStyle()">
+              <option value="classic">C9 Classic Bulbs</option>
+              <option value="fairy">Fairy Mini Lights</option>
+              <option value="lantern">Cozy Retro Lanterns</option>
+              <option value="stars">Glowing Stars</option>
+              <option value="icicles">Dripping Icicles</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label for="layoutStyle">Hanging Style</label>
+            <select id="layoutStyle" onchange="updateLayoutStyle()">
+              <option value="top-wave">Top String (Hanging Swoops)</option>
+              <option value="top-straight">Top String (Straight Line)</option>
+              <option value="top-bottom-wave">Top & Bottom Hanging Swoops</option>
+              <option value="swag-double">Double Interlocking Swag</option>
+              <option value="full-border">Full Screen Border String</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label for="wireColor">Wire & Socket Color</label>
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <input type="color" id="wireColor" value="#161c16" oninput="updateWireColor(this.value)" style="width: 50px; height: 32px; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; background: none;">
+              <span class="range-val" id="wireColorHex" style="font-family: monospace; font-size: 0.85rem;">#161c16</span>
+            </div>
+          </div>
+          <div class="control-row">
+            <label for="bulbSize">Bulb Scale</label>
+            <div class="range-container">
+              <input type="range" id="bulbSize" min="0.4" max="2" step="0.1" value="1" oninput="updateBulbSize(this.value)">
+              <span class="range-val" id="bulbSizeVal">1.0x</span>
+            </div>
+          </div>
+          <div class="control-row">
+            <label for="lightCount">Number of Lights</label>
+            <div class="range-container">
+              <input type="range" id="lightCount" min="10" max="150" step="5" value="60" oninput="updateLightCount(this.value)">
+              <span class="range-val" id="lightCountVal">60</span>
+            </div>
+          </div>
+          <div class="control-row">
+            <label for="bulbSpacing">Bulb Density (Spacing)</label>
+            <div class="range-container">
+              <input type="range" id="bulbSpacing" min="15" max="80" step="5" value="40" oninput="updateBulbSpacing(this.value)">
+              <span class="range-val" id="bulbSpacingVal">40px</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Animations & Color Configuration -->
+      <section class="control-group">
+        <button class="accordion-toggle" onclick="toggleAccordion('anim-section')">
+          <span>⚡ Animations & Colors</span>
+          <span class="arrow-icon">▼</span>
+        </button>
+        <div class="accordion-content" id="anim-section">
+          <div class="control-row">
+            <label for="animationMode">Glow Pattern</label>
+            <select id="animationMode" onchange="updateAnimationMode()">
+              <option value="pulse">Pulse (Soft Glow)</option>
+              <option value="blink">Twinkle (Instant Blink)</option>
+              <option value="chase">Chase / Alternate Loop</option>
+              <option value="wave">Wave (Color Sweeping)</option>
+              <option value="steady">Steady On (No Animation)</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label for="animationSpeed">Animation Tempo</label>
+            <div class="range-container">
+              <input type="range" id="animationSpeed" min="0.2" max="3" step="0.1" value="1" oninput="updateAnimationSpeed(this.value)">
+              <span class="range-val" id="animationSpeedVal">1.0s</span>
+            </div>
+          </div>
+          <div class="control-row">
+            <label for="glowIntensity">Glow Intensity (Bloom)</label>
+            <div class="range-container">
+              <input type="range" id="glowIntensity" min="0" max="15" step="1" value="8" oninput="updateGlowIntensity(this.value)">
+              <span class="range-val" id="glowIntensityVal">8px</span>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <label>Custom Light Palette (5 colors)</label>
+            <div class="custom-colors-grid">
+              <div class="color-picker-wrapper">
+                <div class="color-picker-preview" id="picker-0" style="background-color: #ff0000;"></div>
+                <input type="color" value="#ff0000" onchange="updateCustomColor(0, this.value)">
+              </div>
+              <div class="color-picker-wrapper">
+                <div class="color-picker-preview" id="picker-1" style="background-color: #00ff00;"></div>
+                <input type="color" value="#00ff00" onchange="updateCustomColor(1, this.value)">
+              </div>
+              <div class="color-picker-wrapper">
+                <div class="color-picker-preview" id="picker-2" style="background-color: #0000ff;"></div>
+                <input type="color" value="#0000ff" onchange="updateCustomColor(2, this.value)">
+              </div>
+              <div class="color-picker-wrapper">
+                <div class="color-picker-preview" id="picker-3" style="background-color: #ffff00;"></div>
+                <input type="color" value="#ffff00" onchange="updateCustomColor(3, this.value)">
+              </div>
+              <div class="color-picker-wrapper">
+                <div class="color-picker-preview" id="picker-4" style="background-color: #ff00ff;"></div>
+                <input type="color" value="#ff00ff" onchange="updateCustomColor(4, this.value)">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Extras: Snowfall & Cozy Ambient Sounds -->
+      <section class="control-group">
+        <button class="accordion-toggle" onclick="toggleAccordion('extras-section')">
+          <span>❄️ Ambient Extras</span>
+          <span class="arrow-icon">▼</span>
+        </button>
+        <div class="accordion-content" id="extras-section">
+          <!-- Snow Toggle -->
+          <div class="toggle-row">
+            <div>
+              <strong>Cozy Snowfall Effect</strong>
+              <div style="font-size: 0.75rem; color: var(--text-muted)">Soft overlay on stream</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="snowToggle" checked onchange="toggleSnow(this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="control-row" id="snowSpeedControl">
+            <label for="snowSpeed">Wind Speed</label>
+            <div class="range-container">
+              <input type="range" id="snowSpeed" min="0.5" max="5" step="0.5" value="1.5" oninput="updateSnowSpeed(this.value)">
+              <span class="range-val" id="snowSpeedVal">1.5x</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sidebar Footer -->
+      <footer class="sidebar-footer">
+        Designed for <strong style="color: white">OBS Studio</strong> & XSplit.<br>
+        Save the HTML file locally to use!
+      </footer>
+    </aside>
+
+    <!-- Workspace Screen & Live Preview -->
+    <main class="main-workspace">
+      <!-- Workspace Toolbar -->
+      <div class="workspace-toolbar">
+        <div class="toolbar-title">
+          <span>🖥️</span> Live Stream Preview Area
+        </div>
+        <div class="toolbar-actions">
+          <div style="display: flex; align-items: center; gap: 8px; margin-right: 12px;">
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Change Monitor Background:</span>
+            <div class="bg-selector-grid">
+              <div class="bg-option" id="customBgOption" title="Custom Hex Color" style="overflow: hidden;">
+                <input type="color" id="customBgPicker" value="#12131a" oninput="changeScreenBg('custom', this.value)" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; padding: 0; border: none;">
+                <div id="customBgPreview" style="width: 100%; height: 100%; background-color: #12131a;"></div>
+              </div>
+              <div class="bg-option bg-dark active" title="Dark Room" onclick="changeScreenBg('dark')"></div>
+              <div class="bg-option bg-greenscreen" title="Green Screen (Chroma Key)" onclick="changeScreenBg('greenscreen')"></div>
+            </div>
+          </div>
+          <button class="btn btn-secondary" onclick="triggerWindBlast()" style="padding: 4px 10px; font-size: 0.8rem;">
+            ❄️ Blow Snow
+          </button>
+        </div>
+      </div>
+
+      <!-- Preview Screen Frame -->
+      <div class="screen-container">
+        <div class="virtual-screen bg-dark" id="previewMonitor">
+          
+          <!-- The Rendered SVG & HTML Canvas Overlay -->
+          <div class="overlay-viewport" id="overlayViewport">
+            <!-- Custom Canvas for physical snow -->
+            <canvas class="snow-canvas" id="snowCanvas"></canvas>
+            
+            <!-- Dynamic SVG light paths and bulbs -->
+            <svg class="lights-svg" id="lightsSVG" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Shadows and glows are defined programmatically or dynamically -->
+              </defs>
+              <g id="wireGroup"></g>
+              <g id="hangerGroup"></g>
+              <g id="bulbsGroup"></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- OBS Overlay Mode Instructions Overlay & Floating Escape Button -->
+  <button class="btn btn-primary exit-obs-mode-btn" onclick="exitObsMode()">
+    <span>🚪</span> Exit Overlay Mode (or Press ESC)
+  </button>
+
+  <!-- Help / Instructions Modal (Responsive dialog built directly) -->
+  <div id="setupModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.85); z-index:99999; align-items:center; justify-content:center; padding: 20px;">
+    <div style="background-color: var(--bg-sidebar); border: 1px solid var(--border); border-radius: var(--radius); max-width: 600px; width:100%; box-shadow: var(--shadow); overflow:hidden;">
+      <div style="padding: 20px; border-bottom: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="margin:0; font-size:1.2rem; color:white;">🎄 Adding overlay to OBS Studio</h2>
+        <button onclick="toggleSetupModal()" style="background:none; border:none; color:var(--text-muted); font-size:1.5rem; cursor:pointer;">&times;</button>
+      </div>
+      <div style="padding: 20px; overflow-y:auto; max-height: 70vh;">
+        <ol class="setup-steps">
+          <li><strong>Download / Save this File</strong>: Keep this exact HTML file saved on your computer (e.g., <code>christmas_lights_overlay.html</code>).</li>
+          <li><strong>Open OBS Studio</strong>: Create a new source under your scene.</li>
+          <li><strong>Add "Browser" Source</strong>: Give it a festive name like "Christmas Lights String".</li>
+          <li><strong>Enable Local File</strong>: Check the checkbox that says <strong>"Local file"</strong>.</li>
+          <li><strong>Browse and Select</strong>: Choose this downloaded HTML file.</li>
+          <li><strong>Configure Resolution</strong>: Set width to <code>1920</code> and height to <code>1080</code> (or whatever matches your canvas resolution).</li>
+          <li><strong>Activate Interactive Mode (Optional)</strong>: If you need to make changes, right-click the source and choose <strong>"Interact"</strong>. Turn settings on/off directly from there!</li>
+          <li><strong>Set custom FPS (Optional)</strong>: Check <strong>"Use custom frame rate"</strong> and set to <code>60</code> for ultra-smooth twinkling and snow.</li>
+        </ol>
+        <div style="margin-top: 15px; padding: 12px; background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.2); border-radius: var(--radius-sm); font-size: 0.8rem;">
+          💡 <strong>Tip</strong>: When adding to OBS, the control menu will automatically hide on a transparent backdrop, showing ONLY the glowing bulbs and snow. Easy to use, zero chroma-key needed!
+        </div>
+      </div>
+      <div style="padding: 16px 20px; border-top: 1px solid var(--border); display:flex; justify-content:flex-end;">
+        <button class="btn btn-secondary" onclick="toggleSetupModal()">Close Guide</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // System Setup & Variables
+    const STYLES = {
+      classic: {
+        bulbWidth: 16,
+        bulbHeight: 24,
+        drawBulb: (color, id, delay, glowIntensity) => `
+          <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
+            <!-- Thread/Base cap -->
+            <rect x="-4" y="0" width="8" height="4" fill="#555" rx="1" />
+            <rect x="-3" y="3" width="6" height="2" fill="#d4af37" />
+            <!-- Bulb glass -->
+            <path d="M -6,5 
+                     C -10,12 -10,20 -4,24 
+                     C -1,26 1,26 4,24 
+                     C 10,20 10,12 6,5 
+                     Z" fill="${color}" opacity="0.95" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
+            <!-- Filament -->
+            <path d="M -2,5 Q 0,14 2,5" stroke="rgba(255,255,255,0.7)" stroke-width="0.8" fill="none" />
+            <!-- Inner sparkle -->
+            <circle cx="2" cy="10" r="1.5" fill="#fff" opacity="0.6" />
+          </g>
+        `
+      },
+      fairy: {
+        bulbWidth: 8,
+        bulbHeight: 8,
+        drawBulb: (color, id, delay, glowIntensity) => `
+          <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
+            <circle cx="0" cy="2" r="4.5" fill="${color}" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
+            <polygon points="-2,1 -1,-2 1,-2 2,1" fill="#444" />
+            <circle cx="1" cy="1" r="1.5" fill="#fff" opacity="0.7" />
+          </g>
+        `
+      },
+      lantern: {
+        bulbWidth: 18,
+        bulbHeight: 26,
+        drawBulb: (color, id, delay, glowIntensity) => `
+          <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
+            <rect x="-5" y="0" width="10" height="4" fill="#333" />
+            <!-- Lantern frame -->
+            <path d="M -8,4 L 8,4 L 6,22 L -6,22 Z" fill="${color}" opacity="0.85" stroke="#111" stroke-width="1" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
+            <!-- Glass division bars -->
+            <line x1="0" y1="4" x2="0" y2="22" stroke="#222" stroke-width="1.2" />
+            <line x1="-7" y1="12" x2="7" y2="12" stroke="#222" stroke-width="1.2" />
+            <!-- Cap top ring -->
+            <circle cx="0" cy="-2" r="2" fill="none" stroke="#222" stroke-width="1.5" />
+          </g>
+        `
+      },
+      stars: {
+        bulbWidth: 20,
+        bulbHeight: 20,
+        drawBulb: (color, id, delay, glowIntensity) => `
+          <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
+            <!-- Connector wire clip -->
+            <rect x="-2" y="0" width="4" height="3" fill="#333" />
+            <!-- Star polygon -->
+            <polygon points="0,2 3,9 10,9 5,14 7,21 0,17 -7,21 -5,14 -10,9 -3,9" fill="${color}" opacity="0.95" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
+            <polygon points="0,4 2,8 7,8 3,11 5,16 0,13 -5,16 -3,11 -7,8 -2,8" fill="#fff" opacity="0.4" />
+          </g>
+        `
+      },
+      icicles: {
+        bulbWidth: 10,
+        bulbHeight: 40,
+        drawBulb: (color, id, delay, glowIntensity) => {
+          const idx = parseInt(id.split('-')[1]) || 0;
+          const height = 25 + ((idx * 17) % 25);
+          return `
+            <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
+              <polygon points="-3,0 3,0 2.5,${height - 10} 0.8,${height} -0.8,${height} -2.5,${height - 10}" fill="${color}" opacity="0.8" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
+              <!-- Hanging spiral details -->
+              <path d="M -3,5 Q 3,8 -2,12 Q 2,16 -2,20 Q 2,24 0,${height - 4}" fill="none" stroke="white" stroke-width="0.8" opacity="0.6" />
+            </g>
+          `;
+        }
+      }
+    };
+
+    const PRESETS = {
+      multi: ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#ec4899'],
+      warm: ['#fef08a', '#fef3c7', '#fde047', '#fbcfe8', '#fca5a5'],
+      candy: ['#ef4444', '#ffffff', '#ef4444', '#ffffff', '#e11d48'],
+      cyber: ['#ec4899', '#06b6d4', '#8b5cf6', '#f43f5e', '#3b82f6']
+    };
+
+    // App state
+    let state = {
+      preset: 'multi',
+      lightStyle: 'classic',
+      layoutStyle: 'top-wave',
+      bulbSize: 1.0,
+      bulbSpacing: 40,
+      lightCount: 60,
+      animationMode: 'pulse',
+      animationSpeed: 1.0,
+      glowIntensity: 8,
+      customColors: [...PRESETS.multi],
+      snowEnabled: true,
+      snowSpeed: 1.5,
+      wireColor: '#161c16'
+    };
+
+    // ==========================================
+    // PERSISTENCE (COOKIES & LOCALSTORAGE)
+    // ==========================================
+    const STORAGE_KEY = 'streamlights_obs_setup';
+
+    function saveSetup() {
+      try {
+        const payload = JSON.stringify(state);
+        try {
+          localStorage.setItem(STORAGE_KEY, payload);
+        } catch (e) {}
+        const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString();
+        document.cookie = `${STORAGE_KEY}=${encodeURIComponent(payload)}; expires=${expires}; path=/; SameSite=Lax`;
+      } catch (err) {
+        console.warn('Could not save configuration:', err);
+      }
+    }
+
+    function loadSetup() {
+      try {
+        let savedRaw = null;
+        try {
+          savedRaw = localStorage.getItem(STORAGE_KEY);
+        } catch (e) {}
+
+        if (!savedRaw && document.cookie) {
+          const cookieMatch = document.cookie.match(new RegExp('(?:^|; )' + STORAGE_KEY + '=([^;]*)'));
+          if (cookieMatch) {
+            savedRaw = decodeURIComponent(cookieMatch[1]);
+          }
+        }
+
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed && typeof parsed === 'object') {
+            state = Object.assign(state, parsed);
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load configuration:', err);
+      }
+    }
+
+    function syncUIFromState() {
+      if (document.getElementById('lightStyle')) {
+        document.getElementById('lightStyle').value = state.lightStyle;
+      }
+      if (document.getElementById('layoutStyle')) {
+        document.getElementById('layoutStyle').value = state.layoutStyle;
+      }
+      if (document.getElementById('wireColor')) {
+        document.getElementById('wireColor').value = state.wireColor;
+        document.getElementById('wireColorHex').textContent = state.wireColor;
+      }
+      if (document.getElementById('bulbSize')) {
+        document.getElementById('bulbSize').value = state.bulbSize;
+        document.getElementById('bulbSizeVal').textContent = state.bulbSize + 'x';
+      }
+      if (document.getElementById('lightCount')) {
+        document.getElementById('lightCount').value = state.lightCount;
+        document.getElementById('lightCountVal').textContent = state.lightCount;
+      }
+      if (document.getElementById('bulbSpacing')) {
+        document.getElementById('bulbSpacing').value = state.bulbSpacing;
+        document.getElementById('bulbSpacingVal').textContent = state.bulbSpacing + 'px';
+      }
+      if (document.getElementById('animationMode')) {
+        document.getElementById('animationMode').value = state.animationMode;
+      }
+      if (document.getElementById('animationSpeed')) {
+        document.getElementById('animationSpeed').value = state.animationSpeed;
+        document.getElementById('animationSpeedVal').textContent = state.animationSpeed + 's';
+      }
+      if (document.getElementById('glowIntensity')) {
+        document.getElementById('glowIntensity').value = state.glowIntensity;
+        document.getElementById('glowIntensityVal').textContent = state.glowIntensity + 'px';
+      }
+      if (document.getElementById('snowToggle')) {
+        document.getElementById('snowToggle').checked = state.snowEnabled;
+        document.getElementById('snowSpeedControl').style.display = state.snowEnabled ? 'block' : 'none';
+      }
+      if (document.getElementById('snowSpeed')) {
+        document.getElementById('snowSpeed').value = state.snowSpeed;
+        document.getElementById('snowSpeedVal').textContent = state.snowSpeed + 'x';
+      }
+
+      for (let i = 0; i < 5; i++) {
+        const val = state.customColors[i];
+        const preview = document.getElementById(`picker-${i}`);
+        if (preview) preview.style.backgroundColor = val;
+        const input = preview ? preview.nextElementSibling : null;
+        if (input) input.value = val;
+      }
+
+      document.querySelectorAll('.palette-btn').forEach(btn => {
+        if (btn.getAttribute('data-preset') === state.preset) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    const svgEl = document.getElementById('lightsSVG');
+    const bulbsGroup = document.getElementById('bulbsGroup');
+    const hangerGroup = document.getElementById('hangerGroup');
+    const wireGroup = document.getElementById('wireGroup');
+
+    const resizeObserver = new ResizeObserver(() => {
+      renderLights();
+    });
+    resizeObserver.observe(document.getElementById('overlayViewport'));
+
+    function updateLightStyle() {
+      state.lightStyle = document.getElementById('lightStyle').value;
+      renderLights();
+      saveSetup();
+    }
+
+    function updateLayoutStyle() {
+      state.layoutStyle = document.getElementById('layoutStyle').value;
+      renderLights();
+      saveSetup();
+    }
+
+    function updateWireColor(val) {
+      state.wireColor = val;
+      document.getElementById('wireColorHex').textContent = val;
+      applyAnimationCSS();
+      saveSetup();
+    }
+
+    function updateBulbSize(val) {
+      state.bulbSize = parseFloat(val);
+      document.getElementById('bulbSizeVal').textContent = val + 'x';
+      renderLights();
+      saveSetup();
+    }
+
+    function calculateTotalStringLength() {
+      const width = svgEl.clientWidth || window.innerWidth;
+      const height = svgEl.clientHeight || window.innerHeight;
+      const strings = getCurrentStrings(width, height);
+      let totalLength = 0;
+      strings.forEach(str => {
+        totalLength += Math.sqrt((str.p2.x - str.p0.x)**2 + (str.p2.y - str.p0.y)**2) + 2 * Math.abs(str.p1.y - (str.p0.y + str.p2.y)/2);
+      });
+      return totalLength;
+    }
+
+    function updateLightCount(val) {
+      state.lightCount = parseInt(val);
+      document.getElementById('lightCountVal').textContent = val;
+      
+      const totalLength = calculateTotalStringLength();
+      state.bulbSpacing = Math.round(totalLength / state.lightCount);
+      state.bulbSpacing = Math.max(15, Math.min(80, state.bulbSpacing));
+      
+      document.getElementById('bulbSpacing').value = state.bulbSpacing;
+      document.getElementById('bulbSpacingVal').textContent = state.bulbSpacing + 'px';
+
+      renderLights();
+      saveSetup();
+    }
+
+    function updateBulbSpacing(val) {
+      state.bulbSpacing = parseInt(val);
+      document.getElementById('bulbSpacingVal').textContent = val + 'px';
+      
+      const totalLength = calculateTotalStringLength();
+      state.lightCount = Math.round(totalLength / state.bulbSpacing);
+      state.lightCount = Math.max(10, Math.min(150, state.lightCount));
+      
+      document.getElementById('lightCount').value = state.lightCount;
+      document.getElementById('lightCountVal').textContent = state.lightCount;
+
+      renderLights();
+      saveSetup();
+    }
+
+    function updateAnimationMode() {
+      state.animationMode = document.getElementById('animationMode').value;
+      applyAnimationCSS();
+      saveSetup();
+    }
+
+    function updateAnimationSpeed(val) {
+      state.animationSpeed = parseFloat(val);
+      document.getElementById('animationSpeedVal').textContent = val + 's';
+      applyAnimationCSS();
+      saveSetup();
+    }
+
+    function updateGlowIntensity(val) {
+      state.glowIntensity = parseInt(val);
+      document.getElementById('glowIntensityVal').textContent = val + 'px';
+      renderLights();
+      saveSetup();
+    }
+
+    function updateCustomColor(idx, val) {
+      state.customColors[idx] = val;
+      const preview = document.getElementById(`picker-${idx}`);
+      if (preview) preview.style.backgroundColor = val;
+      
+      state.preset = 'custom';
+      document.querySelectorAll('.palette-btn').forEach(btn => btn.classList.remove('active'));
+      
+      renderLights();
+      saveSetup();
+    }
+
+    function applyPreset(presetName) {
+      state.preset = presetName;
+      state.customColors = [...PRESETS[presetName]];
+      
+      for (let i = 0; i < 5; i++) {
+        const val = state.customColors[i];
+        const preview = document.getElementById(`picker-${i}`);
+        if (preview) preview.style.backgroundColor = val;
+        const input = preview ? preview.nextElementSibling : null;
+        if (input) input.value = val;
+      }
+
+      document.querySelectorAll('.palette-btn').forEach(btn => {
+        if (btn.getAttribute('data-preset') === presetName) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      renderLights();
+      saveSetup();
+    }
+
+    function toggleAccordion(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('collapsed');
+        const btn = el.previousElementSibling;
+        if (btn && btn.classList.contains('accordion-toggle')) {
+          btn.classList.toggle('collapsed');
+        }
+      }
+    }
+
+    function getBezierPoint(t, p0, p1, p2) {
+      const x = (1 - t) * (1 - t) * p0.x + 2 * (1 - t) * t * p1.x + t * t * p2.x;
+      const y = (1 - t) * (1 - t) * p0.y + 2 * (1 - t) * t * p1.y + t * t * p2.y;
+      
+      const dx = 2 * (1 - t) * (p1.x - p0.x) + 2 * t * (p2.x - p1.x);
+      const dy = 2 * (1 - t) * (p1.y - p0.y) + 2 * t * (p2.y - p1.y);
+      const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+
+      return { x, y, angle };
+    }
+
+    function getCurrentStrings(width, height) {
+      let strings = [];
+      if (state.layoutStyle === 'top-wave') {
+        const segments = 4;
+        const dip = 45;
+        const segmentWidth = width / segments;
+        for (let i = 0; i < segments; i++) {
+          const p0 = { x: i * segmentWidth, y: 0 };
+          const p2 = { x: (i + 1) * segmentWidth, y: 0 };
+          const p1 = { x: (i + 0.5) * segmentWidth, y: dip };
+          strings.push({ p0, p1, p2 });
+        }
+      } 
+      else if (state.layoutStyle === 'top-straight') {
+        const segments = 3;
+        const segmentWidth = width / segments;
+        for (let i = 0; i < segments; i++) {
+          const p0 = { x: i * segmentWidth, y: 15 };
+          const p2 = { x: (i + 1) * segmentWidth, y: 15 };
+          const p1 = { x: (i + 0.5) * segmentWidth, y: 15 };
+          strings.push({ p0, p1, p2 });
+        }
+      }
+      else if (state.layoutStyle === 'top-bottom-wave') {
+        const segments = 4;
+        const dip = 45;
+        const segmentWidth = width / segments;
+        for (let i = 0; i < segments; i++) {
+          const p0 = { x: i * segmentWidth, y: 0 };
+          const p2 = { x: (i + 1) * segmentWidth, y: 0 };
+          const p1 = { x: (i + 0.5) * segmentWidth, y: dip };
+          strings.push({ p0, p1, p2 });
+        }
+        for (let i = 0; i < segments; i++) {
+          const p0 = { x: i * segmentWidth, y: height };
+          const p2 = { x: (i + 1) * segmentWidth, y: height };
+          const p1 = { x: (i + 0.5) * segmentWidth, y: height - dip };
+          strings.push({ p0, p1, p2 });
+        }
+      }
+      else if (state.layoutStyle === 'swag-double') {
+        const segments = 3;
+        const segmentWidth = width / segments;
+        for (let i = 0; i * segmentWidth < width; i++) {
+          const p0 = { x: i * segmentWidth, y: 0 };
+          const p2 = { x: (i + 1) * segmentWidth, y: 0 };
+          const p1 = { x: (i + 0.5) * segmentWidth, y: 70 };
+          strings.push({ p0, p1, p2 });
+        }
+        const offset = segmentWidth / 2;
+        strings.push({
+          p0: { x: 0, y: 25 },
+          p1: { x: offset / 2, y: 45 },
+          p2: { x: offset, y: 0 }
+        });
+        for (let i = 0; offset + (i + 1) * segmentWidth <= width; i++) {
+          const p0 = { x: offset + i * segmentWidth, y: 0 };
+          const p2 = { x: offset + (i + 1) * segmentWidth, y: 0 };
+          const p1 = { x: offset + (i + 0.5) * segmentWidth, y: 50 };
+          strings.push({ p0, p1, p2 });
+        }
+        strings.push({
+          p0: { x: width - offset, y: 0 },
+          p1: { x: width - offset/2, y: 45 },
+          p2: { x: width, y: 25 }
+        });
+      }
+      else if (state.layoutStyle === 'full-border') {
+        const thickness = 15;
+        strings.push({ p0: { x: 0, y: thickness }, p1: { x: width / 2, y: thickness }, p2: { x: width, y: thickness } });
+        strings.push({ p0: { x: 0, y: height - thickness }, p1: { x: width / 2, y: height - thickness }, p2: { x: width, y: height - thickness } });
+        strings.push({ p0: { x: thickness, y: 0 }, p1: { x: thickness, y: height / 2 }, p2: { x: thickness, y: height } });
+        strings.push({ p0: { x: width - thickness, y: 0 }, p1: { x: width - thickness, y: height / 2 }, p2: { x: width - thickness, y: height } });
+      }
+      return strings;
+    }
+
+    function renderLights() {
+      const width = svgEl.clientWidth || window.innerWidth;
+      const height = svgEl.clientHeight || window.innerHeight;
+      
+      if (width === 0 || height === 0) return;
+
+      let wireHTML = '';
+      let bulbsHTML = '';
+      let bulbIdCounter = 0;
+
+      let strings = getCurrentStrings(width, height);
+
+      strings.forEach((str, strIdx) => {
+        const lengthEst = Math.sqrt((str.p2.x - str.p0.x)**2 + (str.p2.y - str.p0.y)**2) + 2 * Math.abs(str.p1.y - (str.p0.y + str.p2.y)/2);
+        const bulbCount = Math.max(3, Math.floor(lengthEst / state.bulbSpacing));
+        
+        wireHTML += `<path d="M ${str.p0.x} ${str.p0.y} Q ${str.p1.x} ${str.p1.y} ${str.p2.x} ${str.p2.y}" class="light-wire" />`;
+
+        for (let b = 0; b <= bulbCount; b++) {
+          const t = b / bulbCount;
+          const { x, y, angle } = getBezierPoint(t, str.p0, str.p1, str.p2);
+
+          const color = state.customColors[bulbIdCounter % state.customColors.length];
+          const delay = (bulbIdCounter * 0.15).toFixed(2);
+          const bulbId = `bulb-${bulbIdCounter}`;
+
+          let orientationAngle = angle;
+          if (state.layoutStyle === 'full-border') {
+            if (y < 50) {
+              orientationAngle = 0;
+            } else if (y > height - 50) {
+              orientationAngle = 180;
+            } else if (x < 50) {
+              orientationAngle = -90;
+            } else {
+              orientationAngle = 90;
+            }
+          } else if (state.lightStyle === 'icicles') {
+            orientationAngle = 0; // Icicles always drip straight down under gravity for non-border styles!
+          } else {
+            orientationAngle = angle + 90; 
+          }
+
+          const drawFn = STYLES[state.lightStyle].drawBulb;
+          const bulbMarkup = drawFn(color, bulbId, delay, state.glowIntensity);
+
+          bulbsHTML += `
+            <g transform="translate(${x}, ${y}) rotate(${orientationAngle}) scale(${state.bulbSize})">
+              <path d="M -4,-3 L 4,-3 L 3,1 L -3,1 Z" class="light-hanger" />
+              ${bulbMarkup}
+            </g>
+          `;
+
+          bulbIdCounter++;
+        }
+      });
+
+      wireGroup.innerHTML = wireHTML;
+      bulbsGroup.innerHTML = bulbsHTML;
+
+      applyAnimationCSS();
+    }
+
+    function applyAnimationCSS() {
+      let styleSheet = document.getElementById('dynamic-lights-css');
+      if (!styleSheet) {
+        styleSheet = document.createElement('style');
+        styleSheet.id = 'dynamic-lights-css';
+        document.head.appendChild(styleSheet);
+      }
+
+      let animName = 'pulse-glow';
+      let animTempo = 'ease-in-out';
+
+      if (state.animationMode === 'blink') {
+        animName = 'twinkle-glow';
+        animTempo = 'ease-in-out';
+      } else if (state.animationMode === 'steady') {
+        animName = 'none';
+      } else if (state.animationMode === 'wave') {
+        animName = 'wave-glow';
+        animTempo = 'linear';
+      } else if (state.animationMode === 'chase') {
+        animName = 'blink-glow';
+        animTempo = 'steps(2, start)';
+      }
+
+      styleSheet.innerHTML = `
+        :root {
+          --wire-color: ${state.wireColor};
+        }
+        .bulb {
+          animation-name: ${animName};
+          animation-duration: ${state.animationSpeed}s;
+          animation-iteration-count: infinite;
+          animation-timing-function: ${animTempo};
+        }
+      `;
+
+      const bulbs = document.querySelectorAll('.bulb');
+      bulbs.forEach((bulb, idx) => {
+        if (state.animationMode === 'chase') {
+          const groupDelay = (idx % 2 === 0) ? '0' : (state.animationSpeed / 2).toFixed(2);
+          bulb.style.animationDelay = `${groupDelay}s`;
+        } else {
+          const delay = (idx * 0.15).toFixed(2);
+          bulb.style.animationDelay = `${delay}s`;
+        }
+      });
+    }
+
+    function changeScreenBg(mode, customHex = null) {
+      const monitor = document.getElementById('previewMonitor');
+      const backdrop = document.getElementById('previewBackdrop');
+      
+      monitor.className = 'virtual-screen';
+      monitor.style.backgroundColor = '';
+      
+      if (mode === 'dark') {
+        monitor.classList.add('bg-dark');
+        backdrop.style.opacity = '0.15';
+      } else if (mode === 'greenscreen') {
+        monitor.classList.add('bg-greenscreen');
+        backdrop.style.opacity = '0';
+      } else if (mode === 'custom') {
+        const hex = customHex || document.getElementById('customBgPicker').value;
+        monitor.style.backgroundColor = hex;
+        document.getElementById('customBgPreview').style.backgroundColor = hex;
+        backdrop.style.opacity = '0.15';
+      }
+
+      document.querySelectorAll('.bg-option').forEach(el => {
+        el.classList.remove('active');
+      });
+      if (mode === 'custom') {
+        document.getElementById('customBgOption').classList.add('active');
+      } else {
+        const option = document.querySelector(`.bg-${mode}`);
+        if (option) {
+          option.classList.add('active');
+        }
+      }
+    }
+
+    function toggleSetupModal() {
+      const modal = document.getElementById('setupModal');
+      const cur = modal.style.display;
+      modal.style.display = cur === 'flex' ? 'none' : 'flex';
+    }
+
+    function enterObsMode() {
+      document.body.classList.add('obs-mode');
+      
+      const toast = document.createElement('div');
+      toast.className = 'obs-indicator-toast';
+      toast.id = 'obsModeToast';
+      toast.innerHTML = `
+        <span>💡</span>
+        <span>Controls hidden. Press <strong>ESC</strong> or hover bottom screen to exit stream overlay mode.</span>
+      `;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        if (toast) toast.remove();
+      }, 6000);
+
+      renderLights();
+    }
+
+    function exitObsMode() {
+      document.body.classList.remove('obs-mode');
+      const toast = document.getElementById('obsModeToast');
+      if (toast) toast.remove();
+      renderLights();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (document.body.classList.contains('obs-mode')) {
+          exitObsMode();
+        }
+      }
+    });
+
+    // ==========================================
+    // PROCEDURAL SNOWFALL SIMULATION (CANVAS)
+    // ==========================================
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+    let animationFrameId = null;
+    let width = canvas.width = canvas.offsetWidth;
+    let height = canvas.height = canvas.offsetHeight;
+
+    class Flake {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * -height - 10;
+        this.radius = 1 + Math.random() * 2.5;
+        this.speedY = (0.5 + Math.random() * 1.5) * state.snowSpeed;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.opacity = 0.3 + Math.random() * 0.6;
+        this.swing = Math.random() * 2 * Math.PI;
+        this.swingSpeed = 0.01 + Math.random() * 0.02;
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.swing += this.swingSpeed;
+        this.x += this.speedX + Math.sin(this.swing) * 0.3;
+
+        if (this.y > height || this.x < 0 || this.x > width) {
+          this.reset();
+          this.y = -10;
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+        ctx.shadowColor = 'white';
+        ctx.shadowBlur = 2;
+        ctx.fill();
+      }
+    }
+
+    function initSnow() {
+      const flakeCount = Math.min(150, Math.floor(width * 0.15));
+      flakes = [];
+      for (let i = 0; i < flakeCount; i++) {
+        flakes.push(new Flake());
+      }
+    }
+
+    function animateSnow() {
+      if (!state.snowEnabled) return;
+      
+      ctx.clearRect(0, 0, width, height);
+      
+      flakes.forEach(f => {
+        f.update();
+        f.draw();
+      });
+
+      animationFrameId = requestAnimationFrame(animateSnow);
+    }
+
+    function toggleSnow(enabled) {
+      state.snowEnabled = enabled;
+      document.getElementById('snowSpeedControl').style.display = enabled ? 'block' : 'none';
+      
+      if (enabled) {
+        initSnow();
+        animateSnow();
+      } else {
+        cancelAnimationFrame(animationFrameId);
+        ctx.clearRect(0, 0, width, height);
+      }
+    }
+
+    function updateSnowSpeed(val) {
+      state.snowSpeed = parseFloat(val);
+      document.getElementById('snowSpeedVal').textContent = val + 'x';
+      flakes.forEach(f => {
+        f.speedY = (0.5 + Math.random() * 1.5) * state.snowSpeed;
+      });
+    }
+
+    function triggerWindBlast() {
+      flakes.forEach(f => {
+        f.speedX += (Math.random() > 0.5 ? 2 : -2) * (1 + Math.random() * 3);
+        f.speedY *= 1.5;
+      });
+      setTimeout(() => {
+        flakes.forEach(f => {
+          f.speedX = (Math.random() - 0.5) * 0.5;
+          f.speedY = (0.5 + Math.random() * 1.5) * state.snowSpeed;
+        });
+      }, 2000);
+    }
+
+    const snowResizeObserver = new ResizeObserver(() => {
+      width = canvas.width = canvas.parentElement.clientWidth;
+      height = canvas.height = canvas.parentElement.clientHeight;
+      initSnow();
+    });
+    snowResizeObserver.observe(canvas.parentElement);
+
+    function copyUrlToClipboard() {
+      navigator.clipboard.writeText(window.location.href);
+      alert('Local link copied to clipboard!');
+    }
+
+    // ==========================================
+    // INITIAL STARTUP & BOOTSTRAP
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSetup();
+      syncUIFromState();
+      renderLights();
+      if (state.snowEnabled) {
+        initSnow();
+        animateSnow();
+      }
+    });
+  </script>
+</body>
+</html>
