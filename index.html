@@ -6,7 +6,7 @@
   <title>This is a Christmas Lights - from myuu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@300..700&family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&family=Inter:wght@300..800&family=Noto+Sans+JP:wght@400;700&family=Nunito:wght@300..900&family=Orbitron:wght@400..900&family=Quicksand:wght@300..700&family=Share+Tech+Mono&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&amp;family=Fredoka:wght@300..700&amp;family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&amp;family=Inter:wght@300..800&amp;family=Noto+Sans+JP:wght@400;700&amp;family=Nunito:wght@300..900&amp;family=Orbitron:wght@400..900&amp;family=Quicksand:wght@300..700&amp;family=Share+Tech+Mono&amp;family=Sniglet:wght@400;800&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       /* Cozy Warm Aesthetic & Palette (from clock-timer overlay) */
@@ -605,6 +605,26 @@
       100% { opacity: 0.3; }
     }
 
+    @keyframes sparkle-glow {
+      0%, 100% { opacity: 0.15; filter: brightness(0.5); }
+      50% { opacity: 1; filter: brightness(1.5); }
+    }
+
+    @keyframes hue-fade-glow {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    @keyframes chase-march {
+      0%, 100% { opacity: 0.2; }
+      25% { opacity: 1; }
+    }
+
+    @keyframes shimmer-glow {
+      0%, 100% { opacity: 0.35; filter: brightness(0.7); }
+      50% { opacity: 1; filter: brightness(1.3); }
+    }
+
     .bulb {
       cursor: pointer;
       transform-origin: center top;
@@ -753,6 +773,17 @@
       to { transform: scale(1); opacity: 1; }
     }
   </style>
+  <style id="dynamic-lights-css">
+    :root {
+      --wire-color: #161c16;
+    }
+    .bulb {
+      animation-name: pulse-glow;
+      animation-duration: 1s;
+      animation-iteration-count: infinite;
+      animation-timing-function: ease-in-out;
+    }
+  </style>
 </head>
 <body>
 
@@ -764,10 +795,10 @@
         <h1>This is a Christmas Lights <sup>from myuu</sup></h1>
         <span>Just a festive Christmas overlay for your stream</span>
       </div>
-      <span class="badge">Ver 1.1</span>
+      <span class="badge">Ver 1.2</span>
     </div>
     <div class="header-actions">
-      <button class="btn btn-secondary" onclick="downloadAsHtml()" title="Download standalone HTML file">
+      <button class="btn btn-secondary" onclick="downloadAsHtml()" title="Download standalone HTML with baked-in settings">
         <span>📥</span> Download .HTML
       </button>
       <button class="btn btn-secondary" onclick="toggleSetupModal()">
@@ -795,6 +826,10 @@
             <option value="lantern">Cozy Retro Lanterns</option>
             <option value="stars">Glowing Stars</option>
             <option value="icicles">Dripping Icicles</option>
+            <option value="garland">Garlands with Small Lights</option>
+            <option value="snowman">Garlands of Snowman</option>
+            <option value="xmastree">Xmas Tree Garlands</option>
+            <option value="ribbons">Red Ribbons Garlands</option>
           </select>
         </div>
 
@@ -822,7 +857,7 @@
           <label for="bulbSize">Bulb Scale</label>
           <div class="range-container">
             <input type="range" id="bulbSize" min="0.4" max="2" step="0.1" value="1" oninput="updateBulbSize(this.value)">
-            <span class="range-val" id="bulbSizeVal">1.0x</span>
+            <span class="range-val" id="bulbSizeVal">1x</span>
           </div>
         </div>
 
@@ -854,6 +889,10 @@
             <option value="blink">Twinkle (Instant Blink)</option>
             <option value="chase">Chase / Alternate Loop</option>
             <option value="wave">Wave (Color Sweeping)</option>
+            <option value="sparkle">Sparkle (Fast Glitter)</option>
+            <option value="fade">Color Fade (Rainbow Cycle)</option>
+            <option value="march">Stepping March (Running Chaser)</option>
+            <option value="shimmer">Shimmer (Cozy Glow)</option>
             <option value="steady">Steady On (No Animation)</option>
           </select>
         </div>
@@ -862,7 +901,7 @@
           <label for="animationSpeed">Animation Tempo</label>
           <div class="range-container">
             <input type="range" id="animationSpeed" min="0.2" max="3" step="0.1" value="1" oninput="updateAnimationSpeed(this.value)">
-            <span class="range-val" id="animationSpeedVal">1.0s</span>
+            <span class="range-val" id="animationSpeedVal">1s</span>
           </div>
         </div>
 
@@ -955,15 +994,15 @@
         <div class="toggle-row">
           <div>
             <strong>Cozy Snowfall Effect</strong>
-            <div style="font-size: 0.75rem; color: var(--text-muted)">Soft physical overlay for stream</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted)">Soft overlay for stream</div>
           </div>
           <label class="switch">
-            <input type="checkbox" id="snowToggle" checked onchange="toggleSnow(this.checked)">
+            <input type="checkbox" id="snowToggle" checked="" onchange="toggleSnow(this.checked)">
             <span class="slider"></span>
           </label>
         </div>
 
-        <div class="control-row" id="snowSpeedControl">
+        <div class="control-row" id="snowSpeedControl" style="display: block;">
           <label for="snowSpeed">Wind Speed</label>
           <div class="range-container">
             <input type="range" id="snowSpeed" min="0.5" max="5" step="0.5" value="1.5" oninput="updateSnowSpeed(this.value)">
@@ -983,12 +1022,9 @@
         <b>💡 Stream Setup Tip:</b> <br><br>
         <ul class="setup-steps">
           <li>Adjust colors, bulbs, and hanging style for your stream.</li>
-          <li>Settings are saved locally, or click <b>Download .HTML</b>.</li>
-          <li>Set screen backdrop to <b>Chroma Key</b> or <b>Dark</b> before overlay capture.</li>
-          <br>
-          <li>Works for OBS Studio &amp; XSplit.</li>
-		  <li>But if it doesn't work, then let me know!</li>
-		  <li>I'll do more, if I got bored</li>
+          <li>Clicking <b>Download .HTML</b> saves these exact settings directly into the file!</li>
+          <li>Set screen backdrop to <b>Green Screen (Chroma)</b> or <b>Dark</b> before overlay capture.</li>
+          <li>Works natively for OBS Studio, Streamlabs, &amp; XSplit.</li>
         </ul>
       </div>
     </aside>
@@ -1026,7 +1062,6 @@
             
             <!-- Dynamic SVG light paths and bulbs -->
             <svg class="lights-svg" id="lightsSVG" xmlns="http://www.w3.org/2000/svg">
-              <defs></defs>
               <g id="wireGroup"></g>
               <g id="hangerGroup"></g>
               <g id="bulbsGroup"></g>
@@ -1053,18 +1088,23 @@
       </div>
       <div style="padding: 20px 22px; overflow-y: auto; max-height: 70vh;">
         <ol class="setup-steps">
-          <li><strong>Download / Save this File</strong>: Click <code>📥 Download .HTML</code> or save this exact HTML file on your computer.</li>
-          <li><strong>Open OBS Studio</strong>: Create a new source under your live scene.</li>
-          <li><strong>Add "Browser" Source</strong>: Give it a festive name like "Christmas Lights String".</li>
-          <li><strong>Enable Local File</strong>: Check the checkbox that says <strong>"Local file"</strong> and choose your downloaded HTML file.</li>
-          <li><strong>Configure Resolution</strong>: Set width to <code>1920</code> and height to <code>1080</code> (or matching your canvas resolution).</li>
-          <li><strong>Activate Interactive Mode (Optional)</strong>: Right-click the browser source and choose <strong>"Interact"</strong> to tweak lights or enter OBS Overlay mode.</li>
+          <li><strong>Configure Your Layout</strong>: Adjust colors, bulb counts, tempo, and styles to your exact stream preference in the left sidebar.</li>
+          <li><strong>Download the HTML</strong>: Click the <code>📥 Download .HTML</code> button. Your custom configurations are automatically saved directly into the downloaded file!</li>
+          <li><strong>Add to OBS Studio</strong>:
+            <ul style="margin: 8px 0; padding-left: 20px; list-style-type: disc;">
+              <li>In your OBS Scene, add a new <strong>Browser Source</strong>.</li>
+              <li>Check the <strong>"Local file"</strong> checkbox.</li>
+              <li>Click "Browse" and select your downloaded <code>christmas_lights_overlay.html</code> file.</li>
+              <li>Set Width to <code>1920</code> and Height to <code>1080</code> (or matching your canvas resolution).</li>
+            </ul>
+          </li>
+          <li><strong>Enjoy Transparent Overlay Mode</strong>: The downloaded file renders glowing bulbs and snowfall directly on a transparent stream backdrop with absolutely zero green screen / chroma-keying needed!</li>
         </ol>
         <div style="background-color: var(--bg-card); padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 0.8rem; margin-top: 14px;">
           <strong>💡 Pro Tip:</strong>
           <ul class="setup-steps" style="margin-top: 6px;">
-            <li>Entering Overlay Mode will hide controls and render glowing bulbs &amp; snowfall directly on a transparent stream backdrop!</li>
-            <li>Zero chroma-keying needed if using transparent mode in OBS!</li>
+            <li>If you ever need to change preset, just right-click the Browser source in OBS, choose <code>"Interact"</code></li>
+			<li>We know there's limit when using <code>"Interact"</code>, just re-download the HTML if you're going to change the custom hex</li>
           </ul>
         </div>
       </div>
@@ -1075,8 +1115,6 @@
   </div>
 
   <script>
-
-
     // System Setup & Bulb SVG Models
     const STYLES = {
       classic: {
@@ -1084,18 +1122,14 @@
         bulbHeight: 24,
         drawBulb: (color, id, delay, glowIntensity) => `
           <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
-            <!-- Thread/Base cap -->
             <rect x="-4" y="0" width="8" height="4" fill="#555" rx="1" />
             <rect x="-3" y="3" width="6" height="2" fill="#d4af37" />
-            <!-- Bulb glass -->
             <path d="M -6,5 
                      C -10,12 -10,20 -4,24 
                      C -1,26 1,26 4,24 
                      C 10,20 10,12 6,5 
                      Z" fill="${color}" opacity="0.95" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
-            <!-- Filament -->
             <path d="M -2,5 Q 0,14 2,5" stroke="rgba(255,255,255,0.7)" stroke-width="0.8" fill="none" />
-            <!-- Inner sparkle -->
             <circle cx="2" cy="10" r="1.5" fill="#fff" opacity="0.6" />
           </g>
         `
@@ -1117,12 +1151,9 @@
         drawBulb: (color, id, delay, glowIntensity) => `
           <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
             <rect x="-5" y="0" width="10" height="4" fill="#333" />
-            <!-- Lantern frame -->
             <path d="M -8,4 L 8,4 L 6,22 L -6,22 Z" fill="${color}" opacity="0.85" stroke="#111" stroke-width="1" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
-            <!-- Glass division bars -->
             <line x1="0" y1="4" x2="0" y2="22" stroke="#222" stroke-width="1.2" />
             <line x1="-7" y1="12" x2="7" y2="12" stroke="#222" stroke-width="1.2" />
-            <!-- Cap top ring -->
             <circle cx="0" cy="-2" r="2" fill="none" stroke="#222" stroke-width="1.5" />
           </g>
         `
@@ -1132,9 +1163,7 @@
         bulbHeight: 20,
         drawBulb: (color, id, delay, glowIntensity) => `
           <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
-            <!-- Connector wire clip -->
             <rect x="-2" y="0" width="4" height="3" fill="#333" />
-            <!-- Star polygon -->
             <polygon points="0,2 3,9 10,9 5,14 7,21 0,17 -7,21 -5,14 -10,9 -3,9" fill="${color}" opacity="0.95" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
             <polygon points="0,4 2,8 7,8 3,11 5,16 0,13 -5,16 -3,11 -7,8 -2,8" fill="#fff" opacity="0.4" />
           </g>
@@ -1149,10 +1178,180 @@
           return `
             <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
               <polygon points="-3,0 3,0 2.5,${height - 10} 0.8,${height} -0.8,${height} -2.5,${height - 10}" fill="${color}" opacity="0.8" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
-              <!-- Hanging spiral details -->
               <path d="M -3,5 Q 3,8 -2,12 Q 2,16 -2,20 Q 2,24 0,${height - 4}" fill="none" stroke="white" stroke-width="0.8" opacity="0.6" />
             </g>
           `;
+        }
+      },
+      garland: {
+        bulbWidth: 20,
+        bulbHeight: 20,
+        drawBulb: (color, id, delay, glowIntensity) => {
+          const idx = parseInt(id.split('-')[1]) || 0;
+          if (idx % 2 === 0) {
+            return `
+              <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
+                <!-- Pine Garland branches stretching left and right -->
+                <path d="M -22,-2 L 22,-2" stroke="#163516" stroke-width="4" stroke-linecap="round" />
+                <path d="M -22,-2 C -15,5 -5,8 0,0 C 5,-8 15,-5 22,-2" stroke="#1b4d3e" stroke-width="3" fill="none" stroke-linecap="round" />
+                
+                <!-- Pine needles -->
+                <path d="M -18,-2 L -24,4 M -12,-1 L -16,6 M -6,-3 L -8,5 M 0,0 L 0,8 M 6,-3 L 8,5 M 12,-1 L 16,6 M 18,-2 L 24,4" stroke="#10b981" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M -15,-3 L -19,-10 M -9,-2 L -11,-9 M -3,-2 L -4,-8 M 3,-2 L 4,-8 M 9,-2 L 11,-9 M 15,-3 L 19,-10" stroke="#047857" stroke-width="1.5" stroke-linecap="round" />
+
+                <!-- A little socket and small fairy light -->
+                <rect x="-3" y="-1" width="6" height="4" fill="#333" rx="1" />
+                <circle cx="0" cy="5" r="4.5" fill="${color}" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
+                <circle cx="1" cy="4" r="1.2" fill="#fff" opacity="0.8" />
+              </g>
+            `;
+          } else {
+            return `
+              <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
+                <rect x="-4" y="0" width="8" height="4" fill="#555" rx="1" />
+                <rect x="-3" y="3" width="6" height="2" fill="#d4af37" />
+                <path d="M -6,5 C -10,12 -10,20 -4,24 C -1,26 1,26 4,24 C 10,20 10,12 6,5 Z" fill="${color}" opacity="0.95" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
+                <path d="M -2,5 Q 0,14 2,5" stroke="rgba(255,255,255,0.7)" stroke-width="0.8" fill="none" />
+                <circle cx="2" cy="10" r="1.5" fill="#fff" opacity="0.6" />
+              </g>
+            `;
+          }
+        }
+      },
+      snowman: {
+        bulbWidth: 22,
+        bulbHeight: 28,
+        drawBulb: (color, id, delay, glowIntensity) => {
+          const idx = parseInt(id.split('-')[1]) || 0;
+          if (idx % 2 === 0) {
+            return `
+              <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
+                <!-- Hanger attachment -->
+                <rect x="-3" y="-1" width="6" height="3" fill="#777" rx="1" />
+                <circle cx="0" cy="-2" r="2" fill="none" stroke="#777" stroke-width="1" />
+                
+                <!-- Glowing snowman body -->
+                <circle cx="0" cy="18" r="8.5" fill="${color}" opacity="0.9" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
+                <circle cx="0" cy="7" r="5.5" fill="#ffffff" stroke="#ccc" stroke-width="0.5" />
+                
+                <!-- Face details -->
+                <circle cx="-1.8" cy="6" r="0.7" fill="#111" />
+                <circle cx="1.8" cy="6" r="0.7" fill="#111" />
+                <polygon points="0,6.5 4,7.5 0,8.5" fill="#f97316" />
+                <path d="M -1.8,9 Q 0,11 1.8,9" stroke="#111" stroke-width="0.6" fill="none" />
+                
+                <!-- Coal buttons -->
+                <circle cx="0" cy="14" r="1" fill="#111" />
+                <circle cx="0" cy="18" r="1" fill="#111" />
+                <circle cx="0" cy="22" r="1" fill="#111" />
+
+                <!-- Little black top hat -->
+                <rect x="-5.5" y="0.5" width="11" height="1.5" fill="#222" />
+                <rect x="-3.5" y="-3.5" width="7" height="4" fill="#222" />
+                <rect x="-3.5" y="0.5" width="7" height="0.8" fill="#ef4444" />
+
+                <!-- Cozy red/green scarf -->
+                <path d="M -3.5,10 C -1,11 1,11 3.5,10 L 2.5,15 L -1.5,14 Z" fill="#ef4444" />
+                <path d="M 1,10 L 3.5,17 L 1.5,17 Z" fill="#10b981" />
+              </g>
+            `;
+          } else {
+            return `
+              <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
+                <rect x="-4" y="0" width="8" height="4" fill="#555" rx="1" />
+                <rect x="-3" y="3" width="6" height="2" fill="#d4af37" />
+                <path d="M -6,5 C -10,12 -10,20 -4,24 C -1,26 1,26 4,24 C 10,20 10,12 6,5 Z" fill="${color}" opacity="0.95" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
+                <path d="M -2,5 Q 0,14 2,5" stroke="rgba(255,255,255,0.7)" stroke-width="0.8" fill="none" />
+                <circle cx="2" cy="10" r="1.5" fill="#fff" opacity="0.6" />
+              </g>
+            `;
+          }
+        }
+      },
+      xmastree: {
+        bulbWidth: 20,
+        bulbHeight: 26,
+        drawBulb: (color, id, delay, glowIntensity) => {
+          const idx = parseInt(id.split('-')[1]) || 0;
+          if (idx % 2 === 0) {
+            return `
+              <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
+                <rect x="-2.5" y="-1" width="5" height="3" fill="#777" rx="1" />
+                <circle cx="0" cy="-2" r="1.5" fill="none" stroke="#777" stroke-width="1" />
+                <rect x="-1.5" y="19" width="3" height="4" fill="#78350f" rx="0.5" />
+
+                <!-- Glowing tree body -->
+                <path d="M 0,2 
+                         L 5,7 L 2,7 
+                         L 7.5,13 L 3.5,13 
+                         L 10,19 L -10,19 
+                         L -3.5,13 L -7.5,13 
+                         L -2,7 L -5,7 
+                         Z" fill="${color}" opacity="0.95" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
+
+                <!-- Golden star -->
+                <polygon points="0,0 0.8,-2 2.5,-2 1.2,-0.8 1.7,1 0,0.2 -1.7,1 -1.2,-0.8 -2.5,-2 -0.8,-2" fill="#f59e0b" stroke="#fbbf24" stroke-width="0.3" />
+
+                <!-- Mini ornaments -->
+                <circle cx="-3" cy="10" r="1" fill="#ef4444" />
+                <circle cx="3" cy="11" r="1" fill="#3b82f6" />
+                <circle cx="-5" cy="16" r="1" fill="#f59e0b" />
+                <circle cx="5" cy="16" r="1" fill="#ec4899" />
+                <circle cx="0" cy="15" r="1.2" fill="#fff" opacity="0.9" />
+              </g>
+            `;
+          } else {
+            return `
+              <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
+                <rect x="-4" y="0" width="8" height="4" fill="#555" rx="1" />
+                <rect x="-3" y="3" width="6" height="2" fill="#d4af37" />
+                <path d="M -6,5 C -10,12 -10,20 -4,24 C -1,26 1,26 4,24 C 10,20 10,12 6,5 Z" fill="${color}" opacity="0.95" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
+                <path d="M -2,5 Q 0,14 2,5" stroke="rgba(255,255,255,0.7)" stroke-width="0.8" fill="none" />
+                <circle cx="2" cy="10" r="1.5" fill="#fff" opacity="0.6" />
+              </g>
+            `;
+          }
+        }
+      },
+      ribbons: {
+        bulbWidth: 24,
+        bulbHeight: 24,
+        drawBulb: (color, id, delay, glowIntensity) => {
+          const idx = parseInt(id.split('-')[1]) || 0;
+          if (idx % 2 === 0) {
+            return `
+              <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
+                <circle cx="0" cy="-2" r="1.5" fill="none" stroke="#777" stroke-width="1" />
+                
+                <!-- Glowing warm core bulb -->
+                <circle cx="0" cy="5" r="6.5" fill="${color}" opacity="0.9" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
+                <circle cx="2" cy="3" r="1.5" fill="#fff" opacity="0.8" />
+
+                <!-- Red Ribbon Bow loops and tails -->
+                <path d="M 0,3 C -14,-7 -16,10 -1,5 Z" fill="#ef4444" stroke="#991b1b" stroke-width="0.8" />
+                <path d="M -2,2 C -10,-4 -11,6 -2,4 Z" fill="#fca5a5" opacity="0.3" />
+                <path d="M 0,3 C 14,-7 16,10 1,5 Z" fill="#ef4444" stroke="#991b1b" stroke-width="0.8" />
+                <path d="M 2,2 C 10,-4 11,6 2,4 Z" fill="#fca5a5" opacity="0.3" />
+
+                <!-- Center knot -->
+                <rect x="-3" y="2.5" width="6" height="5" fill="#dc2626" rx="1.5" stroke="#991b1b" stroke-width="0.5" />
+
+                <!-- Ribbon tails -->
+                <path d="M -1.5,6.5 L -8,19 C -7,20 -5,18 -3,15 L -0.5,7 Z" fill="#ef4444" stroke="#991b1b" stroke-width="0.5" />
+                <path d="M 1.5,6.5 L 8,19 C 7,20 5,18 3,15 L 0.5,7 Z" fill="#ef4444" stroke="#991b1b" stroke-width="0.5" />
+              </g>
+            `;
+          } else {
+            return `
+              <g class="bulb" id="${id}" style="animation-delay: ${delay}s;">
+                <rect x="-4" y="0" width="8" height="4" fill="#555" rx="1" />
+                <rect x="-3" y="3" width="6" height="2" fill="#d4af37" />
+                <path d="M -6,5 C -10,12 -10,20 -4,24 C -1,26 1,26 4,24 C 10,20 10,12 6,5 Z" fill="${color}" opacity="0.95" style="filter: drop-shadow(0 0 2px ${color}) drop-shadow(0 0 ${glowIntensity}px ${color});" />
+                <path d="M -2,5 Q 0,14 2,5" stroke="rgba(255,255,255,0.7)" stroke-width="0.8" fill="none" />
+                <circle cx="2" cy="10" r="1.5" fill="#fff" opacity="0.6" />
+              </g>
+            `;
+          }
         }
       }
     };
@@ -1164,25 +1363,26 @@
       cyber: ['#ec4899', '#06b6d4', '#8b5cf6', '#f43f5e', '#3b82f6']
     };
 
-    // App State
+    // App State - WILL BE BAKED AUTOMATICALLY ON DOWNLOAD
     let state = {
       preset: 'multi',
       lightStyle: 'classic',
       layoutStyle: 'top-wave',
-      bulbSize: 1.0,
+      bulbSize: 1,
       bulbSpacing: 40,
       lightCount: 60,
       animationMode: 'pulse',
       animationSpeed: 1.0,
       glowIntensity: 8,
-      customColors: [...PRESETS.multi],
+      customColors: ["#ef4444", "#3b82f6", "#10b981", "#f59e0b", "#ec4899"],
       snowEnabled: true,
       snowSpeed: 1.5,
-      wireColor: '#161c16'
+      wireColor: '#161c16',
+      fileId: 'default'
     };
 
-    // Local Storage / Cookies persistence
-    const STORAGE_KEY = 'christmas_lights_setup';
+    // Storage Key isolates different downloaded copies so they don't overwrite each other
+    const STORAGE_KEY = 'christmas_lights_setup_' + (state.fileId || 'default');
 
     function saveSetup() {
       try {
@@ -1552,15 +1752,15 @@
               orientationAngle = 90;
             }
           } else if (state.layoutStyle === 'left-right-wave') {
-            if (state.lightStyle === 'icicles') {
-              orientationAngle = 0; // Icicles always drip down
+            if (state.lightStyle === 'icicles' || state.lightStyle === 'snowman' || state.lightStyle === 'xmastree') {
+              orientationAngle = 0;
             } else if (x < width / 2) {
-              orientationAngle = angle - 90; // Oriented inwards from left border
+              orientationAngle = angle - 90;
             } else {
-              orientationAngle = angle + 90; // Oriented inwards from right border
+              orientationAngle = angle + 90;
             }
-          } else if (state.lightStyle === 'icicles') {
-            orientationAngle = 0; // Icicles drip straight down
+          } else if (state.lightStyle === 'icicles' || state.lightStyle === 'snowman' || state.lightStyle === 'xmastree') {
+            orientationAngle = 0;
           } else {
             orientationAngle = angle + 90; 
           }
@@ -1595,6 +1795,7 @@
 
       let animName = 'pulse-glow';
       let animTempo = 'ease-in-out';
+      let overridenSpeed = state.animationSpeed;
 
       if (state.animationMode === 'blink') {
         animName = 'twinkle-glow';
@@ -1607,6 +1808,21 @@
       } else if (state.animationMode === 'chase') {
         animName = 'blink-glow';
         animTempo = 'steps(2, start)';
+      } else if (state.animationMode === 'sparkle') {
+        animName = 'sparkle-glow';
+        animTempo = 'ease-in-out';
+        overridenSpeed = state.animationSpeed * 0.4;
+      } else if (state.animationMode === 'fade') {
+        animName = 'hue-fade-glow';
+        animTempo = 'linear';
+        overridenSpeed = state.animationSpeed * 5.0;
+      } else if (state.animationMode === 'march') {
+        animName = 'chase-march';
+        animTempo = 'ease-in-out';
+      } else if (state.animationMode === 'shimmer') {
+        animName = 'shimmer-glow';
+        animTempo = 'ease-in-out';
+        overridenSpeed = state.animationSpeed * 1.5;
       }
 
       styleSheet.innerHTML = `
@@ -1615,7 +1831,7 @@
         }
         .bulb {
           animation-name: ${animName};
-          animation-duration: ${state.animationSpeed}s;
+          animation-duration: ${overridenSpeed}s;
           animation-iteration-count: infinite;
           animation-timing-function: ${animTempo};
         }
@@ -1626,6 +1842,16 @@
         if (state.animationMode === 'chase') {
           const groupDelay = (idx % 2 === 0) ? '0' : (state.animationSpeed / 2).toFixed(2);
           bulb.style.animationDelay = `${groupDelay}s`;
+        } else if (state.animationMode === 'march') {
+          const stepPercent = idx % 4;
+          const delay = (state.animationSpeed * 0.25 * stepPercent).toFixed(2);
+          bulb.style.animationDelay = `${delay}s`;
+        } else if (state.animationMode === 'shimmer') {
+          const delay = ((idx * 0.37) % 2.3).toFixed(2);
+          bulb.style.animationDelay = `${delay}s`;
+        } else if (state.animationMode === 'sparkle') {
+          const delay = ((idx * 0.73) % overridenSpeed).toFixed(2);
+          bulb.style.animationDelay = `${delay}s`;
         } else {
           const delay = (idx * 0.15).toFixed(2);
           bulb.style.animationDelay = `${delay}s`;
@@ -1690,9 +1916,35 @@
       renderLights();
     }
 
-    // Download standalone HTML file with current state baked in
+    // Download standalone HTML file with current state baked in!
     function downloadAsHtml() {
-      const docContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      // Create an isolated state for this specific downloaded version
+      const bakedState = { 
+        ...state, 
+        fileId: 'file_' + Math.random().toString(36).substr(2, 9) 
+      };
+      
+      // Clone the document so we can strip dynamic elements, UI state flags, and notifications
+      const clone = document.documentElement.cloneNode(true);
+      
+      // Ensure the downloaded copy opens with editing mode active and no active OBS states
+      const bodyEl = clone.querySelector('body');
+      if (bodyEl) {
+        bodyEl.classList.remove('obs-mode');
+      }
+      
+      const toastEl = clone.querySelector('#obsModeToast');
+      if (toastEl) {
+        toastEl.remove();
+      }
+
+      let docContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+      
+      // Inject the serialized user settings into the app state definition
+      const stateRegex = /let\s+state\s*=\s*\{[\s\S]*?\};/;
+      const serializedState = `let state = ${JSON.stringify(bakedState, null, 2)};`;
+      docContent = docContent.replace(stateRegex, serializedState);
+
       const blob = new Blob([docContent], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
 
